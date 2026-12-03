@@ -132,6 +132,8 @@ figcaption a:hover { color: var(--ink); text-decoration: underline; }
 .talk-date, .record-date { margin-bottom: 10px; color: var(--accent); font-size: 10px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; }
 .talks-list h4, .record-list h4 { font-size: 19px; line-height: 1.5; }
 .service-panels .record-panel-heading h3 { font-weight: 700; }
+.journal-list { margin: 0; padding: 14px 18px 18px 36px; list-style: disc outside; color: var(--text); font: 400 13px/1.6 var(--sans); }
+.journal-list li + li { margin-top: 6px; }
 .service-panels .record-list h4 { color: var(--ink); font: 700 16px/1.5 var(--serif); }
 .service-panels .record-list .service-affiliation { margin-top: 8px; color: var(--muted); font: 400 12px/1.8 var(--sans); }
 .record-list > li > p:not(.record-date) { margin-top: 10px; color: var(--muted); font-size: 13px; line-height: 1.8; }
