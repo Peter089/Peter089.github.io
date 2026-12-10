@@ -110,6 +110,7 @@ figcaption a:hover { color: var(--ink); text-decoration: underline; }
 .topic-drone { background: #dce9f7; color: #254f79; }
 .topic-others { background: #eee2f3; color: #69447d; }
 .publication-topic { margin-top: 3px; }
+.journal-impact { display: inline-block; margin-left: .3em; color: var(--muted); }
 .publication-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 16px; margin-top: 8px; }
 .timeline dd .publication-actions .topic-label { margin: 0; }
 .publication-legend { align-items: center; }
