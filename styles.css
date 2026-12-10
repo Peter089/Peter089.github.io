@@ -17,7 +17,7 @@ body { margin: 0; background: var(--paper); color: var(--text); font: 16px/1.75 
 a { color: var(--ink); text-underline-offset: .22em; text-decoration-thickness: 1px; }
 a:hover { color: #806032; }
 a:focus-visible { outline: 2px solid var(--accent); outline-offset: 5px; border-radius: 1px; }
-main:focus { outline: none; }
+main:focus, #gallery:focus { outline: none; }
 p, h1, h2, h3, h4, figure { margin: 0; }
 h1, h2, h3, h4 { color: var(--ink); font-weight: 400; }
 h1, h2, h3 { font-family: var(--serif); }
@@ -36,6 +36,28 @@ img { display: block; max-width: 100%; }
 nav { display: flex; gap: 25px; align-items: center; }
 nav a { display: inline-flex; align-items: center; min-height: 44px; font-size: 13px; font-weight: 500; text-decoration: none; }
 nav a:hover { text-decoration: underline; }
+nav a[aria-current="page"] { color: var(--accent); text-decoration: underline; }
+
+#gallery { display: none; min-height: calc(100svh - 90px); padding-block: clamp(36px, 6vw, 76px); }
+#gallery:target { display: block; scroll-margin-top: 140px; }
+#gallery:target ~ * { display: none; }
+.gallery-group + .gallery-group { margin-top: clamp(36px, 5vw, 60px); }
+.gallery-grid { display: grid; width: 88%; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; margin-top: 18px; }
+.gallery-tile { position: relative; aspect-ratio: 1; padding: 0; overflow: hidden; border: 0; background: transparent; cursor: zoom-in; }
+.gallery-tile img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.gallery-tile-title { position: absolute; inset: 0; display: grid; place-items: center; padding: 12px; background: rgb(10 18 23 / .76); color: white; font: 500 16px/1.35 var(--sans); opacity: 0; transition: opacity .18s ease; }
+.gallery-tile:hover .gallery-tile-title, .gallery-tile:focus-visible .gallery-tile-title { opacity: 1; }
+.gallery-tile:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.gallery-viewer .figure-viewer-image { background: transparent; }
+@media (max-width: 760px) {
+  .gallery-grid { width: 92%; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
+}
+@media (hover: none) {
+  .gallery-tile-title { top: auto; place-items: start; text-align: left; font-size: 13px; opacity: 1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .gallery-tile-title { transition: none; }
+}
 .eyebrow { margin-bottom: 20px; color: var(--accent); font-size: 10px; line-height: 1.5; font-weight: 650; letter-spacing: .17em; text-transform: uppercase; }
 .profile { display: grid; grid-template-columns: minmax(0, 1fr) 286px; gap: 86px; align-items: start; padding-block: 76px 50px; }
 .profile-role { margin-top: 21px; color: var(--ink); font: 28px/1.38 var(--serif); letter-spacing: -.02em; }
@@ -141,6 +163,8 @@ figcaption a:hover { color: var(--ink); text-decoration: underline; }
 .recognition-items > li + li { margin-top: 14px; }
 .talk-venue { margin-top: 10px; color: var(--muted); font-size: 12px; line-height: 1.8; }
 .personal-note { display: grid; grid-template-columns: 300px minmax(0, 1fr); gap: 62px; padding: 29px 0; border-top: 1px solid var(--line); }
+.gallery-button { gap: 7px; margin-top: 2px; color: var(--muted); font-size: 14px; }
+.gallery-button:hover { color: var(--ink); }
 .personal-note .eyebrow { margin: 4px 0 0; }
 .personal-note > p:last-child { font: 19px/1.65 var(--serif); color: var(--text); }
 .contact { display: flex; justify-content: space-between; align-items: center; gap: 40px; padding-block: 53px 65px; }
@@ -154,6 +178,8 @@ figcaption a:hover { color: var(--ink); text-decoration: underline; }
 .site-footer { border-top: 1px solid var(--line); }
 .footer-inner { display: flex; justify-content: space-between; gap: 24px; align-items: center; padding-block: 19px; color: var(--muted); font-size: 10px; }
 .footer-inner p span { margin-inline: 7px; }
+.footer-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0 20px; }
+.footer-actions a[hidden] { display: none; }
 .footer-inner a { display: inline-flex; align-items: center; gap: 15px; min-height: 44px; color: var(--muted); text-decoration: none; }
 .footer-inner a:hover { color: var(--ink); text-decoration: underline; }
 
@@ -212,7 +238,7 @@ figcaption a:hover { color: var(--ink); text-decoration: underline; }
   .site-header { position: static; }
   .page-shell, .header-inner, .footer-inner { width: calc(100% - 40px); }
   .header-inner { gap: 8px; padding-top: 17px; padding-bottom: 8px; }
-  nav { justify-content: flex-start; column-gap: 18px; row-gap: 0; }
+  nav { width: 100%; justify-content: space-between; column-gap: 2px; row-gap: 0; }
   nav a { font-size: 11px; min-height: 38px; }
   .profile { grid-template-columns: 1fr; gap: 28px; padding-top: 38px; padding-bottom: 30px; }
   .profile .eyebrow { font-size: 9px; letter-spacing: .14em; margin-bottom: 18px; }
@@ -242,6 +268,10 @@ figcaption a:hover { color: var(--ink); text-decoration: underline; }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
+}
+@media (max-width: 360px) {
+  .header-inner nav { width: calc(100% + 24px); margin-inline: -12px; }
+  nav a { font-family: Arial, sans-serif; }
 }
 
 @media print {
@@ -352,6 +382,8 @@ html.figure-viewer-open { overflow: hidden; }
 .figure-viewer-close:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 .figure-viewer-image { width: auto; height: auto; max-width: 100%; max-height: calc(100dvh - 200px); margin-inline: auto; object-fit: contain; background: white; cursor: zoom-out; }
 .figure-viewer-figure figcaption { display: block; margin-top: 15px; max-width: 900px; color: var(--muted); font: 13px/1.7 var(--sans); }
+.paired-viewer .figure-viewer-panel { width: min(100%, 1280px); }
+.paired-viewer .figure-viewer-content { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(8px, 2vw, 24px); }
 @media (max-width: 900px) and (min-width: 701px) {
   .publication-section .timeline > .publication-row, .publication-row > dd { grid-template-columns: 110px 36px minmax(0, 1fr); column-gap: 14px; }
   .publication-figures { width: 110px; max-height: 74px; }
