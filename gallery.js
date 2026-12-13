@@ -14,13 +14,13 @@
     },
     {
       file: 'hokkaido-attractions.jpg', date: '2023-03-06',
-      preview: { focus: '60% 50%', zoom: 1.56 },
+      preview: { focus: '56% 50%', zoom: 1.56 },
       title: 'Tourist Attraction Accessibility by Rail in Hokkaido, Japan',
       alt: 'Railway stations, attractions and driving-time bands across Hokkaido, Japan.'
     },
     {
       file: 'tohoku-attractions.jpg', date: '2023-03-06',
-      preview: { focus: '86% 50%', zoom: 1.6 },
+      preview: { focus: '82% 50%', zoom: 1.6 },
       title: 'Tourist Attraction Accessibility by Rail in Northern Tōhoku, Japan',
       alt: 'Railway routes, tourist attractions and driving-time bands in Akita, Aomori and Iwate, Japan.'
     }
@@ -28,6 +28,7 @@
   const trajectories = [
     {
       file: 'halifax-space-time-path.jpg', date: '2024-06-15',
+      preview: { focus: '30% 80%', zoom: 1.34 },
       title: 'Halifax Space-Time Path • 2024',
       alt: 'An oblique map of Halifax showing coloured travel paths over the city and harbour, with an overview inset.'
     },
