@@ -2,21 +2,25 @@
   const maps = [
     {
       file: 'finch-west-land-use.png', date: '2026-11-09',
+      preview: { focus: '34% 42%', zoom: 1.75 },
       title: 'Toronto TTC Land Use • Line 6 Finch West',
       alt: 'The Finch West line between Humber College and Finch West station, with surrounding buildings coloured by land use.'
     },
     {
       file: 'health-in-motion.jpg', date: '2024-11-06',
+      preview: { focus: '39% 42%', zoom: 2 },
       title: 'Health in Motion',
       alt: 'A 3D map of Ontario’s Golden Horseshoe uses height for diabetes prevalence and colour for weekly recreational physical activity.'
     },
     {
-      file: 'hokkaido-attractions.jpg', date: '2023-03-06', position: '86%',
+      file: 'hokkaido-attractions.jpg', date: '2023-03-06',
+      preview: { focus: '60% 50%', zoom: 1.56 },
       title: 'Tourist Attraction Accessibility by Rail in Hokkaido, Japan',
       alt: 'Railway stations, attractions and driving-time bands across Hokkaido, Japan.'
     },
     {
-      file: 'tohoku-attractions.jpg', date: '2023-03-06', position: '100%',
+      file: 'tohoku-attractions.jpg', date: '2023-03-06',
+      preview: { focus: '86% 50%', zoom: 1.6 },
       title: 'Tourist Attraction Accessibility by Rail in Northern Tōhoku, Japan',
       alt: 'Railway routes, tourist attractions and driving-time bands in Akita, Aomori and Iwate, Japan.'
     }
@@ -29,6 +33,7 @@
     },
     {
       file: 'oahu-space-time-path.jpg', date: '2024-04-26',
+      preview: { focus: '76% 43%', zoom: 1.16 },
       title: 'Oʻahu Space-Time Path • 2024',
       alt: 'Multicoloured paths trace travel across Oʻahu, including Honolulu, from April 14 to 22.'
     }
@@ -46,7 +51,12 @@
 
     const image = document.createElement('img');
     image.src = './assets/gallery/previews/' + work.file.replace(/\.[^.]+$/, '.jpg');
-    if (work.position) image.style.objectPosition = work.position + ' center';
+    if (work.preview) {
+      const { focus, zoom } = work.preview;
+      image.style.objectPosition = focus;
+      image.style.transformOrigin = focus;
+      image.style.transform = `scale(${zoom})`;
+    }
     image.alt = work.alt;
     image.loading = 'lazy';
 
