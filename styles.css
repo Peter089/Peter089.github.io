@@ -385,6 +385,22 @@ html.figure-viewer-open { overflow: hidden; }
 .figure-viewer-figure figcaption { display: block; margin-top: 15px; max-width: 900px; color: var(--muted); font: 13px/1.7 var(--sans); }
 .paired-viewer .figure-viewer-panel { width: min(100%, 1280px); }
 .paired-viewer .figure-viewer-content { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(8px, 2vw, 24px); }
+
+/* Give the transport study's diagram all the space left by its caption. */
+.figure-viewer:has(.figure-viewer-image[src$="/transport-geography-figure-2.jpg"]) {
+  padding: 14px;
+  .figure-viewer-panel { max-width: 100%; padding: 6px; }
+  .figure-viewer-figure {
+    display: grid;
+    grid-template-rows: minmax(0, 1fr) auto;
+    max-height: calc(100dvh - 42px);
+  }
+  .figure-viewer-image { min-height: 0; max-height: 100%; align-self: center; }
+  figcaption { max-width: none; padding: 0 6px 3px; margin-top: 8px; }
+  @media (orientation: portrait) and (min-height: 480px) {
+    .figure-viewer-close { transform: translateY(-115%); }
+  }
+}
 @media (max-width: 900px) and (min-width: 701px) {
   .publication-section .timeline > .publication-row, .publication-row > dd { grid-template-columns: 110px 36px minmax(0, 1fr); column-gap: 14px; }
   .publication-figures { width: 110px; max-height: 74px; }
